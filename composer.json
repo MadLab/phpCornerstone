@@ -9,5 +9,25 @@
     "start": "php -S localhost:3000 -t public tools/server.php",
     "test": "php tests/core.php"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://phpcornerstone.com",
+  "keywords": [
+    "php",
+    "routing",
+    "router",
+    "website",
+    "starter"
+  ],
+  "autoload": {
+    "psr-4": {
+      "Cornerstone\\": "src/"
+    },
+    "files": [
+      "src/functions.php"
+    ]
+  },
+  "support": {
+    "issues": "https://github.com/MadLab/phpCornerstone/issues",
+    "source": "https://github.com/MadLab/phpCornerstone"
+  }
 }

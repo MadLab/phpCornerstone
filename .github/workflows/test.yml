@@ -14,6 +14,8 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
+      - run: composer validate --strict
+      - run: python3 tests/composer.py
       - run: php tests/core.php
       - run: python3 tools/prepare.py
       - run: python3 tests/integration.py

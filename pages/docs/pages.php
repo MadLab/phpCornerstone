@@ -16,6 +16,19 @@ require __DIR__ . '/../../partials/docs-header.php';
 <p><a href="<?= escape($site->url('/examples/greeting?name=friend')) ?>">Try the greeting</a>. You can change the name using its form.</p>
 <h2>Escape text when it becomes HTML.</h2>
 <p><code>Cornerstone\escape()</code> wraps PHP’s <code>htmlspecialchars()</code>. Use it for text and quoted HTML attributes. It does not make a URL safe to redirect to, or escape JavaScript, CSS, or SQL. Validate input for the place you use it.</p>
+<h2 id="composer">Use Composer packages.</h2>
+<p>The starter works without Composer. If you add packages with <code>composer require</code>, it loads Composer’s autoloader automatically.</p>
+<h3>Add Cornerstone to an existing project.</h3>
+<p>Install directly from GitHub:</p>
+<pre tabindex="0"><code>composer config repositories.cornerstone vcs https://github.com/MadLab/phpCornerstone
+composer require madlab/phpcornerstone:^1.0.1</code></pre>
+<p>Create your own <code>pages/</code> directory and <code>public/index.php</code>:</p>
+<?php code(<<<'BOOTSTRAP'
+<?php
+require dirname(__DIR__) . '/vendor/autoload.php';
+Cornerstone\Site::run(dirname(__DIR__));
+BOOTSTRAP); ?>
+<p>Your page files belong in your own project, outside <code>vendor/</code>. The package supplies the router without replacing your site. Point your web server at <code>public/</code> and route page requests through its index file, using the <a href="<?= escape($site->url('/docs/hosting')) ?>">Apache or Nginx configuration</a>.</p>
 <h2>Keep private code private.</h2>
 <p>Put helpers and data outside <code>pages/</code> and <code>public/</code>. Inside <code>pages/</code>, files or folders beginning with <code>_</code> or <code>.</code> are never pages. Only lowercase <code>.php</code> extensions are recognized. Page symlinks are unsupported.</p>
 <h2>Forms and responses.</h2>

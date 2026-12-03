@@ -5,9 +5,10 @@ $root = dirname(__DIR__);
 // Configuration files are trusted PHP, kept outside the public directory.
 ini_set('display_errors', '0');
 try {
-    require $root . '/autoload.php';
     if (is_file($root . '/vendor/autoload.php')) {
         require $root . '/vendor/autoload.php';
+    } else {
+        require $root . '/autoload.php';
     }
     require $root . '/partials/site-examples.php';
     $config = require $root . '/config.php';

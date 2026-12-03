@@ -20,3 +20,15 @@ The router, starter, examples, and tests all live here; no separate core package
 
 Run the checks above before proposing changes. Optional browser checks are in
 `tests/browser.py` and require Playwright and Chromium.
+
+## Composer distribution
+
+`composer.json` supports creating a complete project and requiring the router in
+an existing project. Run `python3 tests/composer.py` with Composer and PHP installed
+to exercise both paths. The test uses a local repository so it does not depend on
+Packagist availability.
+
+Submit `https://github.com/MadLab/phpCornerstone` on Packagist under the owning
+account and enable its GitHub synchronization. Once version 1.0.1 is indexed,
+installation instructions can omit the explicit GitHub repository option.
+Never change a published version tag; tag a new release for package changes.

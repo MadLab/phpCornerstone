@@ -23,6 +23,39 @@ Visit `http://localhost:3000`. Edit `pages/index.php`. Add `pages/about.php` to 
 `/about`. Read `/docs` or `/examples` in the running site for the complete explanation.
 The local server is for development only.
 
+## Install with Composer
+
+To start a new site directly from GitHub:
+
+```sh
+composer create-project --repository='{"type":"vcs","url":"https://github.com/MadLab/phpCornerstone"}' madlab/phpcornerstone my-site "^1.0.1"
+cd my-site
+composer start
+```
+
+To add Cornerstone to an existing PHP project:
+
+```sh
+composer config repositories.cornerstone vcs https://github.com/MadLab/phpCornerstone
+composer require madlab/phpcornerstone:^1.0.1
+```
+
+Create `pages/index.php` for your homepage. In your `public/index.php`:
+
+```php
+<?php
+require dirname(__DIR__) . '/vendor/autoload.php';
+Cornerstone\Site::run(dirname(__DIR__));
+```
+
+Point your web server at `public/` and send page requests to `public/index.php`.
+Copy the starter's `public/.htaccess` for Apache, or follow the Nginx example in
+[the hosting guide](https://phpcornerstone.com/docs/hosting/). Installing the package
+adds the router under `vendor/`; it does not overwrite your existing site files.
+
+To install other Composer packages in the starter, use `composer require` normally.
+The starter loads Composer's autoloader when present.
+
 ## The files
 
 - `pages/`: ordinary PHP files mapped to URLs; folder `index.php` files map to folders.
