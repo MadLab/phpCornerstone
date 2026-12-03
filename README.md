@@ -1,31 +1,55 @@
-# PHP Cornerstone
+<p align="center">
+  <a href="https://phpcornerstone.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="public/assets/logo-dark.svg">
+      <img src="public/assets/logo.svg" alt="PHP Cornerstone" width="400" height="76">
+    </picture>
+  </a>
+</p>
 
-**Clean URLs for simple PHP sites.**
+<p align="center"><strong>Clean URLs for simple PHP sites</strong></p>
 
-Your files become clean URLs. Write ordinary PHP and HTML, share a header and footer,
-and organize the rest your way. This website is the starter: explanations, real source
-code, and working examples are all included.
+<p align="center">
+  <a href="https://phpcornerstone.com/download/">Download</a> ·
+  <a href="https://phpcornerstone.com/docs/">Documentation</a> ·
+  <a href="https://phpcornerstone.com/examples/">Examples</a>
+</p>
+
+Write your pages in PHP and HTML. Cornerstone gives them clean URLs automatically.
+For when you know PHP and just want to make a website.
+
+## Add a file. It has a URL.
+
+| Your file | Its URL |
+| --- | --- |
+| `pages/index.php` | `/` |
+| `pages/about.php` | `/about` |
+| `pages/docs/index.php` | `/docs` |
+
+Use ordinary PHP includes for headers and footers. Organize the rest your way.
+Cornerstone handles file-based routing, simple redirects, and custom 404 pages.
+There’s no template language to learn or route list to maintain.
 
 ## Get started
 
-[Download the starter](https://phpcornerstone.com/download/) or clone this repository.
+**PHP 8.3 or newer.** No database, Composer install, or frontend build step required.
+You can add a database, PHP packages, or frontend tools whenever you need them.
 
-PHP 8.3 or newer is the only requirement. The downloadable ZIP includes the core;
-no Composer install, Node dependency, database, or frontend build step is required.
-You can use a database, Composer packages, or frontend tools when your site needs them.
+[Download and unzip the starter](https://phpcornerstone.com/download/), then run:
 
 ```sh
 cd phpcornerstone
 php -S localhost:3000 -t public tools/server.php
 ```
 
-Visit `http://localhost:3000`. Edit `pages/index.php`. Add `pages/about.php` to create
-`/about`. Read `/docs` or `/examples` in the running site for the complete explanation.
-The local server is for development only.
+Open **http://localhost:3000**. Edit `pages/index.php` to change the homepage.
+The starter includes the website, documentation, and all the examples.
+The local server is for development; see [hosting](https://phpcornerstone.com/docs/hosting/) when you’re ready to go live.
 
-## Install with Composer
+<details>
+<summary><strong>Prefer Composer?</strong></summary>
 
-To start a new site directly from GitHub:
+Start a new site directly from GitHub:
 
 ```sh
 composer create-project --repository='{"type":"vcs","url":"https://github.com/MadLab/phpCornerstone"}' madlab/phpcornerstone my-site "^1.0.1"
@@ -33,14 +57,14 @@ cd my-site
 composer start
 ```
 
-To add Cornerstone to an existing PHP project:
+Or add the router to an existing project:
 
 ```sh
 composer config repositories.cornerstone vcs https://github.com/MadLab/phpCornerstone
 composer require madlab/phpcornerstone:^1.0.1
 ```
 
-Create `pages/index.php` for your homepage. In your `public/index.php`:
+Create your own `pages/index.php`. In your `public/index.php`:
 
 ```php
 <?php
@@ -48,42 +72,52 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 Cornerstone\Site::run(dirname(__DIR__));
 ```
 
-Point your web server at `public/` and send page requests to `public/index.php`.
-Copy the starter's `public/.htaccess` for Apache, or follow the Nginx example in
-[the hosting guide](https://phpcornerstone.com/docs/hosting/). Installing the package
-adds the router under `vendor/`; it does not overwrite your existing site files.
+Point your web server at `public/` and send page requests to its index file.
+Use the starter’s `public/.htaccess` for Apache or the [Nginx configuration](https://phpcornerstone.com/docs/hosting/).
+Installing the package does not overwrite your existing site files.
 
-To install other Composer packages in the starter, use `composer require` normally.
-The starter loads Composer's autoloader when present.
+To add other Composer packages to the starter, use `composer require` normally.
+The starter loads Composer’s autoloader when present.
 
-## The files
+</details>
 
-- `pages/`: ordinary PHP files mapped to URLs; folder `index.php` files map to folders.
-- `partials/`: shared markup and site-specific helpers; never publicly routable.
-- `errors/404.php`: the custom missing-page response.
-- `public/`: the **only web root**. Static files belong in `public/assets/`.
-- `config.php`: optional base path and local debug setting.
-- `redirects.php`: exact old-to-new paths; permanent by default, optionally temporary.
-- `src/`: the small routing engine, included in this repository.
+## Find your way around
 
-Use `Cornerstone\escape()` for HTML text and quoted attributes, and `$site->url()`
-when links need to work under a configured subdirectory. The documentation explains
-URL normalization, redirect query behavior, deployment, and security boundaries.
+| Location | What belongs there |
+| --- | --- |
+| `pages/` | Your PHP pages and folders |
+| `partials/` | Shared headers, footers, and helpers |
+| `public/assets/` | CSS, images, and other public files |
+| `errors/404.php` | Your missing-page screen |
+| `redirects.php` | Old addresses and their new destinations |
+| `config.php` | Optional base path and debug setting |
+| `src/` | The small routing engine |
 
-## Hosting
+**Only `public/` should be exposed by your web server.** Keep private code and
+configuration outside it. Use `Cornerstone\escape()` when inserting text into HTML,
+and `$site->url()` for links that need to work under a subdirectory.
 
-Point Apache or Nginx at `public/`, not the project root. Apache rewrite rules are
-included. The running site's `/docs/hosting` page contains configuration examples.
-Configure TLS and your preferred hostname in the web server; keep debug off publicly.
-There are no analytics, external fonts, CDN assets, or JavaScript dependencies.
+## A new purpose for an old project
 
-## Upgrading from 0.x
+Cornerstone began as an MVC framework that we used to build our own sites.
+As we moved to newer frameworks, it fell out of regular use.
 
-This is a breaking change. Convert Smarty views and controllers to PHP pages and
-includes. Move helpers, credentials, and data outside `public/` and `pages/`. Preserve
-old addresses through explicit redirects and test them before switching traffic.
-The old model, session, migration, database, and dependency-container APIs are removed.
+Version 1.0 gives it a simpler purpose: a small foundation for PHP websites,
+with clean URLs and ordinary PHP pages. The router and starter now live together
+in this repository.
 
-For project development and packaging, see [Contributing](https://github.com/MadLab/phpCornerstone/blob/master/CONTRIBUTING.md).
+<details>
+<summary><strong>Coming from version 0.x?</strong></summary>
 
-Made by [MadLab](https://madlab.com/).
+Version 1.0 is a breaking rewrite. Convert Smarty views and controllers to PHP pages
+and includes. Move helpers, credentials, and data outside `public/` and `pages/`.
+Preserve old addresses with explicit redirects before switching traffic.
+
+The old model, session, migration, database, and dependency-container APIs have been
+removed. Previous releases remain available in the repository’s tags and history.
+
+</details>
+
+---
+
+Made by [MadLab](https://madlab.com/) · [MIT license](LICENSE) · [Contributing](https://github.com/MadLab/phpCornerstone/blob/master/CONTRIBUTING.md)
