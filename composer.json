@@ -1,33 +1,13 @@
 {
-    "name": "madlab/phpcornerstone",
-    "description": "The PHP Cornerstone Framework",
-    "keywords": ["framework cornerstone phpcornerstone"],
-    "homepage": "http://www.phpcornerstone.com",
-    "authors": [
-        {
-            "name": "Nick Ashley",
-            "email": "nick@madlab.com"
-        },
-        {
-            "name": "Robert Gentel",
-            "email": "robert@madlab.com"
-        }
-    ],
-    "repositories": [
-        {
-            "type":"vcs",
-            "url":"https://github.com/MadLab/phpCornerstone-core.git"
-        }
-    ],
-    "require": {
-        "MadLab/PHPCornerstone-Core": "v0.2.2",
-        "smarty/smarty": "3.1.*@dev"
-    },
-    "autoload": {
-        "classmap": [
-            "models",
-            "helpers"
-        ]
-    },
-    "minimum-stability": "dev"
+  "name": "madlab/phpcornerstone",
+  "description": "Clean URLs for simple PHP sites.",
+  "type": "project",
+  "require": {
+    "php": ">=8.3"
+  },
+  "scripts": {
+    "start": "php -S localhost:3000 -t public tools/server.php",
+    "test": "php tests/core.php"
+  },
+  "license": "MIT"
 }
