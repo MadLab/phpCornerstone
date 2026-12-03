@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= escape($title) ?></title>
+    <title>PHP Cornerstone - <?= escape(str_replace('. ', ': ', rtrim($title, '.'))) ?></title>
     <link rel="stylesheet" href="<?= escape($site->url('/assets/site.css')) ?>">
 </head>
 <body>

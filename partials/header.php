@@ -10,7 +10,7 @@ $current ??= '';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="<?= escape($description) ?>">
-    <title><?= escape($title) ?> · PHP Cornerstone</title>
+    <title>PHP Cornerstone - <?= escape(str_replace('. ', ': ', rtrim($title, '.'))) ?></title>
     <link rel="icon" href="<?= escape($site->url('/assets/favicon.svg')) ?>" type="image/svg+xml">
     <link rel="stylesheet" href="<?= escape($site->url('/assets/site.css')) ?>">
 </head>

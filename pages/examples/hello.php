@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hello, world.</title>
+    <title>PHP Cornerstone - Hello, world</title>
 </head>
 <body>
     <h1>Hello, world.</h1>
