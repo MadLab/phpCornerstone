@@ -1,35 +1,26 @@
 <?php
+declare(strict_types=1);
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
-chdir('../');
-$path = getcwd();
-
-require 'vendor/autoload.php';
-
-
-$cs = \MadLab\Cornerstone\App::getInstance($path);
-
-//Detect Environments
-/*
-$cs->detectEnvironment(array(
-    'local'=>'example.local',
-    'production'=>'example.com'
-));
-*/
-
-$smarty = new Smarty();
-$smarty->setTemplateDir('pages');
-$smarty->setCompileDir('storage/templates');
-$smarty->registerClass('App', '\MadLab\Cornerstone\App');
-
-$template = new \MadLab\Cornerstone\Components\TemplateBridges\SmartyTemplateBridge($smarty);
-
-$cs->setTemplateHandler($template);
-
-include('bootstrap.php');
-
-$cs->run();
-
-
+$root = dirname(__DIR__);
+// Configuration files are trusted PHP, kept outside the public directory.
+ini_set('display_errors', '0');
+try {
+    require $root . '/autoload.php';
+    if (is_file($root . '/vendor/autoload.php')) {
+        require $root . '/vendor/autoload.php';
+    }
+    require $root . '/partials/site-examples.php';
+    $config = require $root . '/config.php';
+    if (is_file($root . '/config.local.php')) {
+        $config = array_replace($config, require $root . '/config.local.php');
+    }
+    $redirects = require $root . '/redirects.php';
+    Cornerstone\Site::run($root, $config, $redirects);
+} catch (Throwable $error) {
+    error_log((string) $error);
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=UTF-8');
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
+        echo 'The site could not start. Check the server error log.';
+    }
+}

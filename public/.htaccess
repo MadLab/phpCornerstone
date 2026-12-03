@@ -1,13 +1,7 @@
-# Turn on mod_rewrite
+Options -Indexes -MultiViews
+DirectoryIndex index.php
 RewriteEngine On
-#
-
-# If a file/directory exists in webRoot it will be served, otherwise the request is routed to index.php
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^(.*)$ index.php [QSA,L]
-#
-
-# Disable directory browsing
-Options All -Indexes
-#
+# Only the public assets directory and front controller are served directly.
+RewriteRule ^assets/ - [L]
+RewriteRule ^index\.php$ - [L]
+RewriteRule ^ index.php [QSA,L]

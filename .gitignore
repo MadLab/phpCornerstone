@@ -1,24 +1,5 @@
-#--------------------------------------------------
-# PHPCORNERSTONE FILES
-#--------------------------------------------------
-config/production
-storage/templates
-vendor/
-.git
-
-#--------------------------------------------------
-# IDE METADATA
-#--------------------------------------------------
-.idea
-.settings
-
-#--------------------------------------------------
-# OS-GENERATED FILES
-#--------------------------------------------------
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+/vendor/
+/dist/
+/public/assets/phpcornerstone.zip
+/config.local.php
+__pycache__/
