@@ -28,7 +28,7 @@ an existing project. Run `python3 tests/composer.py` with Composer and PHP insta
 to exercise both paths. The test uses a local repository so it does not depend on
 Packagist availability.
 
-Submit `https://github.com/MadLab/phpCornerstone` on Packagist under the owning
-account and enable its GitHub synchronization. Once version 1.0.1 is indexed,
-installation instructions can omit the explicit GitHub repository option.
+The package is listed at https://packagist.org/packages/madlab/phpcornerstone.
+After publishing a release tag, update the package on Packagist manually unless
+GitHub synchronization is enabled, then verify the new version is available.
 Never change a published version tag; tag a new release for package changes.

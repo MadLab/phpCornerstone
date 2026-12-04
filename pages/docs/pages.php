@@ -19,9 +19,8 @@ require __DIR__ . '/../../partials/docs-header.php';
 <h2 id="composer">Use Composer packages.</h2>
 <p>The starter works without Composer. If you add packages with <code>composer require</code>, it loads Composer’s autoloader automatically.</p>
 <h3>Add Cornerstone to an existing project.</h3>
-<p>Install directly from GitHub:</p>
-<pre tabindex="0"><code>composer config repositories.cornerstone vcs https://github.com/MadLab/phpCornerstone
-composer require madlab/phpcornerstone:^1.0.1</code></pre>
+<p>Install the package with Composer:</p>
+<pre tabindex="0"><code>composer require madlab/phpcornerstone</code></pre>
 <p>Create your own <code>pages/</code> directory and <code>public/index.php</code>:</p>
 <?php code(<<<'BOOTSTRAP'
 <?php

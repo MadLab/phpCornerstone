@@ -49,10 +49,10 @@ The local server is for development; see [hosting](https://phpcornerstone.com/do
 <details>
 <summary><strong>Prefer Composer?</strong></summary>
 
-Start a new site directly from GitHub:
+Start a new site:
 
 ```sh
-composer create-project --repository='{"type":"vcs","url":"https://github.com/MadLab/phpCornerstone"}' madlab/phpcornerstone my-site "^1.0.1"
+composer create-project madlab/phpcornerstone my-site
 cd my-site
 composer start
 ```
@@ -60,8 +60,7 @@ composer start
 Or add the router to an existing project:
 
 ```sh
-composer config repositories.cornerstone vcs https://github.com/MadLab/phpCornerstone
-composer require madlab/phpcornerstone:^1.0.1
+composer require madlab/phpcornerstone
 ```
 
 Create your own `pages/index.php`. In your `public/index.php`:

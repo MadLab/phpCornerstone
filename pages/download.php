@@ -20,8 +20,8 @@ php -S localhost:3000 -t public tools/server.php</code></pre>
     <p>No Composer install, database setup, or frontend build is needed for the download. You only need a working PHP installation.</p>
     <p><a href="<?= escape($site->url('/docs')) ?>">Read the getting-started guide</a> or <a href="<?= escape($site->url('/examples')) ?>">understand it through the examples</a> before downloading anything.</p>
     <h2>Start a site with Composer.</h2>
-    <p>Prefer the command line? Install the starter directly from GitHub:</p>
-    <pre tabindex="0"><code>composer create-project --repository='{&quot;type&quot;:&quot;vcs&quot;,&quot;url&quot;:&quot;https://github.com/MadLab/phpCornerstone&quot;}' madlab/phpcornerstone my-site &quot;^1.0.1&quot;
+    <p>Prefer the command line? Create a new site with Composer:</p>
+    <pre tabindex="0"><code>composer create-project madlab/phpcornerstone my-site
 cd my-site
 composer start</code></pre>
     <p>Already have a PHP project? <a href="<?= escape($site->url('/docs/pages#composer')) ?>">Add just the routing</a> with Composer.</p>
