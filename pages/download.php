@@ -24,6 +24,7 @@ php -S localhost:3000 -t public tools/server.php</code></pre>
     <pre tabindex="0"><code>composer create-project madlab/phpcornerstone my-site
 cd my-site
 composer start</code></pre>
+    <p><a href="https://packagist.org/packages/madlab/phpcornerstone">View on Packagist</a>.</p>
     <p>Already have a PHP project? <a href="<?= escape($site->url('/docs/pages#composer')) ?>">Add just the routing</a> with Composer.</p>
     <p>Free and open source under the MIT license. <a href="https://github.com/MadLab/phpCornerstone">Browse the code on GitHub</a>.</p>
 </main>
