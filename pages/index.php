@@ -63,7 +63,6 @@ require __DIR__ . '/../partials/header.php';
         <p>The download includes this website, the routing code, and every example you’ve seen. Change a page, keep what you need, and make it yours.</p>
         <a class="button" href="<?= escape($site->url('/download')) ?>">Get the starter</a>
         <p class="small-note">PHP 8.3 or newer. No database needed. No frontend build step required.</p>
-        <p class="small-note"><a href="https://madlab.com/open-source">Explore more open-source software from MadLab</a>.</p>
     </section>
 </main>
 <?php require __DIR__ . '/../partials/footer.php'; ?>

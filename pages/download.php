@@ -25,6 +25,6 @@ php -S localhost:3000 -t public tools/server.php</code></pre>
 cd my-site
 composer start</code></pre>
     <p>Already have a PHP project? <a href="<?= escape($site->url('/docs/pages#composer')) ?>">Add just the routing</a> with Composer.</p>
-    <p>Free and open source under the MIT license. <a href="https://packagist.org/packages/madlab/phpcornerstone">See the package on Packagist</a> or <a href="https://github.com/MadLab/phpCornerstone">browse the code on GitHub</a>.</p>
+    <p>Free and open source under the MIT license. <a href="https://github.com/MadLab/phpCornerstone">Browse the code on GitHub</a>.</p>
 </main>
 <?php require __DIR__ . '/../partials/footer.php'; ?>
