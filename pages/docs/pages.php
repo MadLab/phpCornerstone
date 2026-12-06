@@ -28,6 +28,7 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 Cornerstone\Site::run(dirname(__DIR__));
 BOOTSTRAP); ?>
 <p>Your page files belong in your own project, outside <code>vendor/</code>. The package supplies the router without replacing your site. Point your web server at <code>public/</code> and route page requests through its index file, using the <a href="<?= escape($site->url('/docs/hosting')) ?>">Apache or Nginx configuration</a>.</p>
+<p>Follow the <a href="https://github.com/MadLab/phpCornerstone/blob/v1.0.2/docs/add-clean-urls.md">existing-site routing example</a> to try two pages, an old URL redirect, and a custom 404.</p>
 <h2>Keep private code private.</h2>
 <p>Put helpers and data outside <code>pages/</code> and <code>public/</code>. Inside <code>pages/</code>, files or folders beginning with <code>_</code> or <code>.</code> are never pages. Only lowercase <code>.php</code> extensions are recognized. Page symlinks are unsupported.</p>
 <h2>Forms and responses.</h2>
