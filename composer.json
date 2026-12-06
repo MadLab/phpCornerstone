@@ -1,6 +1,6 @@
 {
   "name": "madlab/phpcornerstone",
-  "description": "Clean URLs for simple PHP sites.",
+  "description": "File-based routing, redirects, and a website starter for plain PHP sites.",
   "type": "project",
   "require": {
     "php": ">=8.3"
@@ -10,7 +10,7 @@
     "test": "php tests/core.php"
   },
   "license": "MIT",
-  "homepage": "https://phpcornerstone.com",
+  "homepage": "https://phpcornerstone.com/",
   "keywords": [
     "php",
     "routing",
@@ -28,6 +28,7 @@
   },
   "support": {
     "issues": "https://github.com/MadLab/phpCornerstone/issues",
-    "source": "https://github.com/MadLab/phpCornerstone"
+    "source": "https://github.com/MadLab/phpCornerstone",
+    "docs": "https://phpcornerstone.com/docs/"
   }
 }

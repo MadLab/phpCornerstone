@@ -12,7 +12,8 @@
 <p align="center">
   <a href="https://phpcornerstone.com/download/">Download</a> ·
   <a href="https://phpcornerstone.com/docs/">Documentation</a> ·
-  <a href="https://phpcornerstone.com/examples/">Examples</a>
+  <a href="https://phpcornerstone.com/examples/">Examples</a> ·
+  <a href="https://packagist.org/packages/madlab/phpcornerstone">Packagist</a>
 </p>
 
 Write your pages in PHP and HTML. Cornerstone gives them clean URLs automatically.
@@ -79,6 +80,9 @@ To add other Composer packages to the starter, use `composer require` normally.
 The starter loads Composer’s autoloader when present.
 
 </details>
+
+Follow the [existing-site guide](docs/add-clean-urls.md) for a runnable example
+with two pages, an old URL redirect, and a custom 404.
 
 ## Find your way around
 
